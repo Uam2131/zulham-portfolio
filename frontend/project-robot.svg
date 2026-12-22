@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#312e81;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#818cf8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+  <circle cx="980" cy="120" r="220" fill="#818cf8" fill-opacity="0.08"/>
+  <circle cx="180" cy="560" r="260" fill="#22d3ee" fill-opacity="0.06"/>
+  <!-- robot body -->
+  <g transform="translate(600,360)" filter="url(#glow)">
+    <rect x="-140" y="-90" width="280" height="160" rx="18" fill="none" stroke="url(#acc)" stroke-width="3"/>
+    <rect x="-110" y="-60" width="220" height="100" rx="10" fill="rgba(129,140,248,0.08)" stroke="rgba(129,140,248,0.5)" stroke-width="1.5"/>
+    <circle cx="-60" cy="-10" r="18" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="60" cy="-10" r="18" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="-60" cy="-10" r="5" fill="#22d3ee"/>
+    <circle cx="60" cy="-10" r="5" fill="#22d3ee"/>
+    <rect x="-35" y="25" width="70" height="10" rx="5" fill="#818cf8" fill-opacity="0.6"/>
+    <!-- wheels -->
+    <rect x="-170" y="70" width="70" height="35" rx="10" fill="none" stroke="#818cf8" stroke-width="2"/>
+    <rect x="100" y="70" width="70" height="35" rx="10" fill="none" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="-135" cy="88" r="8" fill="#22d3ee" fill-opacity="0.6"/>
+    <circle cx="135" cy="88" r="8" fill="#22d3ee" fill-opacity="0.6"/>
+    <!-- lift arm -->
+    <path d="M 140 -40 L 220 -120 L 260 -120 L 260 -90 L 230 -90 L 160 -20 Z" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="250" y="-140" width="60" height="50" rx="6" fill="none" stroke="#818cf8" stroke-width="2"/>
+    <!-- antenna -->
+    <line x1="0" y1="-90" x2="0" y2="-150" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="0" cy="-155" r="6" fill="#22d3ee"/>
+  </g>
+  <!-- labels -->
+  <text x="70" y="620" font-family="monospace" font-size="22" fill="#818cf8" letter-spacing="6">CONTROL SYSTEM</text>
+  <text x="70" y="660" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#f8fafc">Robot Mobile Lifting</text>
+  <text x="1040" y="80" font-family="monospace" font-size="16" fill="rgba(255,255,255,0.35)" letter-spacing="4">01 / FINAL PROJECT</text>
+</svg>

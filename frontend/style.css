@@ -941,23 +941,16 @@ h2 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.55;
-  transition: opacity 0.35s ease;
+  opacity: 1;
+  transition: transform 0.45s ease;
+}
+
+.project-card:hover .project-visual img.project-img {
+  transform: scale(1.03);
 }
 
 .project-visual.no-img img.project-img { display: none; }
 
-.project-visual .project-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11,17,33,0.35) 0%, rgba(11,17,33,0.6) 60%, rgba(11,17,33,0.85) 100%);
-  z-index: 1;
-}
-
-.project-visual > *:not(img):not(.project-overlay) {
-  position: relative;
-  z-index: 2;
-}
 
 .grid-lines {
   position: absolute; inset: 0;
