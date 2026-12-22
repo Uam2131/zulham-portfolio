@@ -808,14 +808,15 @@ h2 em {
 .company-badge {
   width: 74px; height: 74px;
   border-radius: 18px;
-  background: #0b1121;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 9px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
   position: relative;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
 
 .company-badge img {
@@ -835,13 +836,13 @@ h2 em {
   font-family: "DM Mono";
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--primary);
+  color: #171421;
   text-align: center;
   line-height: 1.25;
   padding: 0 6px;
 }
 
-.company-badge.orange { border-color: rgba(251, 146, 60, 0.2); }
+.company-badge.orange { border-color: rgba(251, 146, 60, 0.5); }
 
 .small-label,
 .project-content > p:first-child,
