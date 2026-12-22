@@ -316,22 +316,21 @@ mark {
 .logo {
   font-weight: 800;
   letter-spacing: -0.03em;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   display: flex;
   align-items: baseline;
   gap: 2px;
   color: #fff;
+  line-height: 1.1;
 }
 
 .logo span {
   color: var(--primary);
-  font-size: 1rem;
 }
 
 .logo .dot {
   color: var(--accent);
   font-weight: 400;
-  font-size: 1rem;
 }
 
 nav {
@@ -1503,6 +1502,7 @@ footer span:last-child { color: #64748b; }
 @media (max-width: 800px) {
   .navbar { height: 66px; }
   .menu-btn { display: block; }
+  .logo { font-size: 1rem; }
   nav {
     display: none;
     position: absolute;
