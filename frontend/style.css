@@ -1083,6 +1083,28 @@ h2 em {
 
 .cert-grid b { font-size: 1rem; color: #fff; }
 
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: "DM Mono";
+  font-size: 0.68rem;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.cert-link:hover {
+  background: rgba(129, 140, 248, 0.1);
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
 .cert-grid span,
 .leadership-grid span {
   font-family: "DM Mono";
