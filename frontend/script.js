@@ -174,6 +174,46 @@ document.querySelectorAll(".reveal, .reveal-item").forEach((el) => {
   observer.observe(el);
 });
 
+// Background music
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+if (bgMusic && musicToggle) {
+  const label = musicToggle.querySelector(".music-label");
+  const setState = (playing) => {
+    musicToggle.classList.toggle("playing", playing);
+    if (label) label.textContent = playing ? "Pause" : "Play";
+    musicToggle.title = playing ? "Pause music" : "Play music";
+  };
+
+  const tryPlay = async () => {
+    try {
+      await bgMusic.play();
+      setState(true);
+      return true;
+    } catch {
+      setState(false);
+      return false;
+    }
+  };
+
+  musicToggle.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) await tryPlay();
+    else { bgMusic.pause(); setState(false); }
+  });
+
+  // Attempt autoplay on first user interaction (browser policy)
+  const unlock = async () => {
+    if (bgMusic.paused) await tryPlay();
+    document.removeEventListener("click", unlock);
+    document.removeEventListener("keydown", unlock);
+    document.removeEventListener("touchstart", unlock);
+  };
+  document.addEventListener("click", unlock);
+  document.addEventListener("keydown", unlock);
+  document.addEventListener("touchstart", unlock);
+}
+
 // Contact form -> backend API
 const form = document.getElementById("contactForm");
 const formMsg = document.getElementById("formMsg");
