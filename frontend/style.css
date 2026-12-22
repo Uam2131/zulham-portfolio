@@ -75,6 +75,43 @@ img {
 }
 
 /* =========================================================
+   02B. CUSTOM CURSOR
+========================================================= */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--primary);
+  transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+body.cursor-active .cursor-ring {
+  width: 50px;
+  height: 50px;
+  background: rgba(129, 140, 248, 0.15);
+  border-color: var(--primary);
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* =========================================================
    03. UTILITIES
 ========================================================= */
 
