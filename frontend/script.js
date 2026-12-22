@@ -125,6 +125,13 @@ document.querySelectorAll(".slider-shell").forEach((shell) => {
   let moved = false;
 
   track.addEventListener("pointerdown", (e) => {
+    // Only start drag-dragging from non-interactive areas so clicks on
+    // links/buttons still navigate normally (pointer capture can otherwise
+    // swallow the click and block the <a href>).
+    if (e.target.closest("a, button, .btn")) {
+      down = false;
+      return;
+    }
     down = true;
     moved = false;
     startX = e.clientX;
