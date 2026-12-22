@@ -1,9 +1,6 @@
 {
-  "version": 2,
-  "routes": [
-    { "src": "/", "dest": "/frontend/index.html" },
-    { "src": "/(.+\\.pdf)", "dest": "/frontend/$1" },
-    { "src": "/(.+\\.(css|js|png|jpg|jpeg|ico|svg|woff|woff2))", "dest": "/frontend/$1" },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
+  "rewrites": [
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/:path*", "destination": "/frontend/:path*" }
   ]
 }
