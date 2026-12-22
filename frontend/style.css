@@ -842,7 +842,7 @@ h2 em {
   padding: 0 6px;
 }
 
-.company-badge.orange { border-color: rgba(251, 146, 60, 0.5); }
+.company-badge.orange { background: #ffffff; border-color: rgba(255,255,255,0.25); }
 
 .small-label,
 .project-content > p:first-child,
