@@ -853,6 +853,14 @@ h2 em {
   color: var(--primary);
 }
 
+.small-date {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin: 2px 0 10px;
+  letter-spacing: 0.04em;
+}
+
 .experience-card h3 {
   font-size: 1.45rem;
   margin: 6px 0 11px;
