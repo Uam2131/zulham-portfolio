@@ -2,7 +2,8 @@
   "version": 2,
   "routes": [
     { "src": "/", "dest": "/frontend/index.html" },
-    { "src": "/(.*\\.(css|js|png|jpg|jpeg|pdf|ico|svg|woff|woff2))", "dest": "/frontend/$1" },
+    { "src": "/(.+\\.pdf)", "dest": "/frontend/$1" },
+    { "src": "/(.+\\.(css|js|png|jpg|jpeg|ico|svg|woff|woff2))", "dest": "/frontend/$1" },
     { "src": "/(.*)", "dest": "/frontend/index.html" }
   ]
 }
