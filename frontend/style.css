@@ -74,6 +74,16 @@ img {
   bottom: -180px; left: -180px;
 }
 
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(129, 140, 248, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(34, 211, 238, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 /* =========================================================
    02B. CUSTOM CURSOR
 ========================================================= */
@@ -109,6 +119,83 @@ body.cursor-active .cursor-ring {
   background: rgba(129, 140, 248, 0.15);
   border-color: var(--primary);
   transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* =========================================================
+   02C. PRELOADER
+========================================================= */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: #0b1121;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-inner {
+  text-align: center;
+}
+
+.preloader-logo {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  justify-content: center;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.preloader-logo span {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.preloader-logo .dot {
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+
+.preloader-progress {
+  width: 260px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.preloader-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+  animation: preloaderFill 2.2s ease forwards;
+}
+
+@keyframes preloaderFill {
+  to { width: 100%; }
+}
+
+.preloader-text {
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 /* =========================================================
@@ -156,7 +243,7 @@ mark {
   display: flex;
   align-items: center;
   padding: 0 max(24px, calc((100vw - var(--max)) / 2));
-  background: rgba(11, 17, 33, 0.8);
+  background: rgba(11, 17, 33, 0.7);
   backdrop-filter: blur(24px);
   border-bottom: 1px solid rgba(255,255,255,0.06);
   transition: var(--transition);
@@ -167,6 +254,11 @@ mark {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+}
+
+.navbar.scrolled {
+  background: rgba(11, 17, 33, 0.9);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .logo {
@@ -201,10 +293,26 @@ nav {
 nav a {
   color: var(--muted);
   transition: var(--transition);
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
 }
 
 nav a:hover {
   color: var(--primary);
+}
+
+nav a:hover::after {
+  width: 100%;
 }
 
 .menu-btn {
@@ -225,6 +333,19 @@ nav a:hover {
   margin: 5px 0;
   border-radius: 2px;
   transition: var(--transition);
+}
+
+.nav-glow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(129,140,248,0.15), transparent 50%);
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.navbar.scrolled .nav-glow {
+  opacity: 1;
 }
 
 /* =========================================================

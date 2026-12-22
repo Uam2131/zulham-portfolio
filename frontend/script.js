@@ -1,3 +1,87 @@
+// Preloader
+const preloader = document.querySelector(".preloader");
+const preloaderBar = document.querySelector(".preloader-bar");
+const preloaderText = document.getElementById("preloaderText");
+
+const preloaderWords = ["Loading Portfolio", "Loading Assets", "Preparing Interface", "Almost Ready", "Welcome"];
+let wordIndex = 0;
+
+function cyclePreloaderText() {
+  if (!preloaderText) return;
+  preloaderText.style.opacity = "0";
+  setTimeout(() => {
+    wordIndex = (wordIndex + 1) % preloaderWords.length;
+    preloaderText.textContent = preloaderWords[wordIndex];
+    preloaderText.style.opacity = "1";
+  }, 300);
+}
+
+window.addEventListener("load", () => {
+  if (preloaderBar) preloaderBar.style.width = "100%";
+  setTimeout(() => {
+    if (preloader) preloader.classList.add("done");
+  }, 2200);
+});
+
+setInterval(cyclePreloaderText, 500);
+
+// Custom cursor animation
+const cursorDot = document.querySelector(".cursor-dot");
+const cursorRing = document.querySelector(".cursor-ring");
+
+if (cursorDot && cursorRing) {
+  document.body.classList.add("cursor-active");
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let ringX = 0;
+  let ringY = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    cursorRing.style.left = `${ringX}px`;
+    cursorRing.style.top = `${ringY}px`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  const interactives = document.querySelectorAll("a, button, .btn, input, textarea, .project-card, .experience-card, .skill");
+  interactives.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      cursorRing.style.width = "55px";
+      cursorRing.style.height = "55px";
+      cursorRing.style.background = "rgba(129, 140, 248, 0.2)";
+      cursorRing.style.transform = "translate(-50%, -50%) scale(0.7)";
+      cursorDot.style.transform = "translate(-50%, -50%) scale(1.6)";
+    });
+    el.addEventListener("mouseleave", () => {
+      cursorRing.style.width = "30px";
+      cursorRing.style.height = "30px";
+      cursorRing.style.background = "transparent";
+      cursorRing.style.transform = "translate(-50%, -50%) scale(1)";
+      cursorDot.style.transform = "translate(-50%, -50%) scale(1)";
+    });
+  });
+}
+
+// Navbar scroll effect
+const navbar = document.querySelector(".navbar");
+window.addEventListener("scroll", () => {
+  if (navbar) {
+    if (window.scrollY > 20) navbar.classList.add("scrolled");
+    else navbar.classList.remove("scrolled");
+  }
+});
+
+// Mobile menu toggle
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 if (menuBtn && nav) {
@@ -90,60 +174,7 @@ document.querySelectorAll(".reveal, .reveal-item").forEach((el) => {
   observer.observe(el);
 });
 
-// Custom cursor animation
-const cursorDot = document.querySelector(".cursor-dot");
-const cursorRing = document.querySelector(".cursor-ring");
-
-if (cursorDot && cursorRing) {
-  document.body.classList.add("cursor-active");
-
-  let mouseX = 0;
-  let mouseY = 0;
-  let ringX = 0;
-  let ringY = 0;
-
-  document.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
-  });
-
-  // Smooth follow animation for the ring
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.15;
-    ringY += (mouseY - ringY) * 0.15;
-    cursorRing.style.left = `${ringX}px`;
-    cursorRing.style.top = `${ringY}px`;
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  // Enlarge cursor on interactive elements
-  const interactives = document.querySelectorAll("a, button, .btn, input, textarea, .project-card, .experience-card, .skill");
-  interactives.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      cursorRing.style.width = "55px";
-      cursorRing.style.height = "55px";
-      cursorRing.style.background = "rgba(129, 140, 248, 0.2)";
-      cursorRing.style.transform = "translate(-50%, -50%) scale(0.7)";
-      cursorDot.style.transform = "translate(-50%, -50%) scale(1.6)";
-    });
-    el.addEventListener("mouseleave", () => {
-      cursorRing.style.width = "30px";
-      cursorRing.style.height = "30px";
-      cursorRing.style.background = "transparent";
-      cursorRing.style.transform = "translate(-50%, -50%) scale(1)";
-      cursorDot.style.transform = "translate(-50%, -50%) scale(1)";
-    });
-  });
-}
-
 // Contact form -> backend API
-const form = document.getElementById("contactForm");
-const formMsg = document.getElementById("formMsg");
-
-if (form && formMsg) {
 const form = document.getElementById("contactForm");
 const formMsg = document.getElementById("formMsg");
 
